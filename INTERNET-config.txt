@@ -1,0 +1,29 @@
+! INTERNET - simulated Internet router (Cisco IOSv 15.6)
+! Sanitized from "show running-config": IOSv license banners and default boilerplate removed.
+!
+hostname INTERNET
+no ip domain lookup
+!
+interface Loopback0
+ description fake-Google-DNS
+ ip address 8.8.8.8 255.255.255.255
+!
+interface Loopback1
+ description fake-Cloudflare-DNS
+ ip address 1.1.1.1 255.255.255.255
+!
+interface GigabitEthernet0/0
+ description to-ISP1
+ ip address 10.11.0.2 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description to-ISP2
+ ip address 10.12.0.2 255.255.255.252
+ no shutdown
+!
+! Return routes to the FortiGate WAN subnets, one per ISP path
+ip route 10.1.1.0 255.255.255.252 10.11.0.1
+ip route 10.2.2.0 255.255.255.252 10.12.0.1
+!
+end

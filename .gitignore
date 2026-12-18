@@ -1,0 +1,12 @@
+# GNS3 runtime
+project-files/
+*.gns3project
+images/
+__pycache__/
+*.pyc
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
